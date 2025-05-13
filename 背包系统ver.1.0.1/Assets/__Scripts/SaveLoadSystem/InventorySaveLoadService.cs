@@ -60,7 +60,54 @@ namespace ChosTIS.SaveLoadSystem
 
         public void HandleInstantiateUI()
         {
+            // 先清空所有现有物品
+            ClearAllItems();
+            
+            // 开始加载新物品
             StartCoroutine(InstantiateInventoryItemUICoroutine());
+        }
+
+        private void ClearAllItems()
+        {
+            // 清空所有网格容器中的物品
+            foreach (var grid in FindObjectsOfType<TetrisItemGrid>())
+            {
+                // 遍历网格的每个位置
+                for (int x = 0; x < grid.gridSizeWidth; x++)
+                {
+                    for (int y = 0; y < grid.gridSizeHeight; y++)
+                    {
+                        if (grid.HasItem(x, y))
+                        {
+                            var item = grid.GetTetrisItem(x, y);
+                            if (item != null)
+                            {
+                                grid.RemoveTetrisItem(item, item.onGridPositionX, item.onGridPositionY, item.RotationOffset, item.TetrisPieceShapePos);
+                                Destroy(item.gameObject);
+                            }
+                        }
+                    }
+                }
+            }
+            
+            // 清空所有物品槽中的物品
+            foreach (var slot in FindObjectsOfType<InventorySlot>())
+            {
+                if (slot.HasItem())
+                {
+                    var item = slot.GetComponentInChildren<TetrisItem>();
+                    if (item != null)
+                    {
+                        slot.RemoveTetrisItem();
+                        Destroy(item.gameObject);
+                    }
+                }
+            }
+            
+            // 清空物品字典
+            slotItemDic.Clear();
+            parentItemDic.Clear();
+            normalItemDic.Clear();
         }
 
         /// <summary>

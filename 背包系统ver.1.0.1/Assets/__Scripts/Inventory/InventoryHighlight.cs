@@ -27,6 +27,10 @@ namespace ChosTIS
                 tile.transform.SetParent(highlighter);
                 tile.transform.localScale = Vector3.one;
                 tile.transform.localPosition = tilePos;
+                tile.GetComponent<RectTransform>().sizeDelta = new Vector2(
+                    selectedTetrisItemGrid.tileSizeWidth,
+                    selectedTetrisItemGrid.tileSizeHeight
+                );
                 activeTiles.Add(tile);
             }
         }

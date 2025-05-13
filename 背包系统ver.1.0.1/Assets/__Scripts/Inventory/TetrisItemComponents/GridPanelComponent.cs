@@ -23,7 +23,15 @@ namespace ChosTIS
 
             TetrisItemGrids.AddRange(GridPanel.GetComponentsInChildren<TetrisItemGrid>(true));
             foreach (var subGrid in TetrisItemGrids)
+            {
                 subGrid.RelatedTetrisItem = _owner;
+                var referenceGrid = FindObjectOfType<TetrisItemGrid>();
+                if (referenceGrid != null)
+                {
+                    subGrid.tileSizeWidth = referenceGrid.tileSizeWidth;
+                    subGrid.tileSizeHeight = referenceGrid.tileSizeHeight;
+                }
+            }
         }
 
         public void SetGridPanelParent(Transform parent)

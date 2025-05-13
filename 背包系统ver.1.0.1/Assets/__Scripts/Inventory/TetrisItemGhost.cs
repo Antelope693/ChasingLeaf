@@ -46,14 +46,11 @@ namespace ChosTIS
 
         void Update()
         {
-            if (InventoryManager.Instance.selectedTetrisItemGrid != null)
-            {
-                Vector2Int positionOnGrid = InventoryManager.Instance.GetGhostTileGridOriginPosition();
-
-                onGridPositionX = positionOnGrid.x;
-                onGridPositionY = positionOnGrid.y;
-            }
-
+            if (InventoryManager.Instance == null || InventoryManager.Instance.selectedTetrisItemGrid == null) return;
+            
+            Vector2Int positionOnGrid = InventoryManager.Instance.GetGhostTileGridOriginPosition();
+            onGridPositionX = positionOnGrid.x;
+            onGridPositionY = positionOnGrid.y;
         }
 
         public void OnPointerDown(PointerEventData eventData)
