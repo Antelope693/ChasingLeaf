@@ -124,8 +124,8 @@ namespace ChosTIS
             Vector2 origin = Input.mousePosition;
             if (selectedTetrisItem != null)
             {
-                origin.x -= (selectedTetrisItem.WIDTH - 1) * TetrisItemGrid.tileSizeWidth / 2;
-                origin.y += (selectedTetrisItem.HEIGHT - 1) * TetrisItemGrid.tileSizeHeight / 2;
+                origin.x -= (selectedTetrisItem.WIDTH - 1) * tetrisItemGrid.tileSizeWidth / 2;
+                origin.y += (selectedTetrisItem.HEIGHT - 1) * tetrisItemGrid.tileSizeHeight / 2;
             }
             Vector2Int tileGridPosition = tetrisItemGrid.GetTileGridPosition(origin);
             return tileGridPosition;

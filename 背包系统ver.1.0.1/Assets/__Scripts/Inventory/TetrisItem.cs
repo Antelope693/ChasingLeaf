@@ -51,16 +51,29 @@ namespace ChosTIS
             CurrentInventoryContainer = grid;
             TetrisPieceShapePos = Utilities.RotationHelper.RotatePoints(InventoryManager.Instance.GetTetrisPieceShapePos(itemDetails.tetrisPieceShape), Dir);
             RotationOffset = RotationHelper.GetRotationOffset(Dir, WIDTH, HEIGHT);
-            //Modify item size
-            Vector2 size = new Vector2();
-            size.x = itemDetails.xWidth * TetrisItemGrid.tileSizeWidth;
-            size.y = itemDetails.yHeight * TetrisItemGrid.tileSizeHeight;
-            GetComponent<RectTransform>().sizeDelta = size;
+            UpdateItemSize();
             //Initialize item components
             AddItemComponent<InformationlayoutComponent>().Initialize();
             if (itemDetails.maxStack > 0) AddItemComponent<StackableComponent>().Initialize(itemData);
             if (itemDetails.gridUIPrefab != null) AddItemComponent<GridPanelComponent>().Initialize();
+        }
 
+        /// <summary>
+        /// 更新物品大小
+        /// </summary>
+        public void UpdateItemSize()
+        {
+            float width = 20f;
+            float height = 20f;
+            if (CurrentInventoryContainer is TetrisItemGrid grid)
+            {
+                width = grid.tileSizeWidth;
+                height = grid.tileSizeHeight;
+            }
+            Vector2 size = new Vector2();
+            size.x = ItemDetails.xWidth * width;
+            size.y = ItemDetails.yHeight * height;
+            GetComponent<RectTransform>().sizeDelta = size;
         }
 
         public void OnPointerEnter(PointerEventData eventData)

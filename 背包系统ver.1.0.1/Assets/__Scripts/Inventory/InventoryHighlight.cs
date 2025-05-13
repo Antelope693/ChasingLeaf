@@ -43,8 +43,16 @@ namespace ChosTIS
         public void SetSize(TetrisItem targetItem)
         {
             Vector2 size = new Vector2();
-            size.x = targetItem.WIDTH * TetrisItemGrid.tileSizeWidth;
-            size.y = targetItem.HEIGHT * TetrisItemGrid.tileSizeHeight;
+            if (targetItem.CurrentInventoryContainer is TetrisItemGrid grid)
+            {
+                size.x = targetItem.WIDTH * grid.tileSizeWidth;
+                size.y = targetItem.HEIGHT * grid.tileSizeHeight;
+            }
+            else
+            {
+                size.x = targetItem.WIDTH * 20f;
+                size.y = targetItem.HEIGHT * 20f;
+            }
             highlighter.sizeDelta = size;
         }
 

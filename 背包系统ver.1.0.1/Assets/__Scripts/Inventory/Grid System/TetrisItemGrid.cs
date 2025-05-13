@@ -13,8 +13,8 @@ namespace ChosTIS
         public Dictionary<int, TetrisItem> OwnerItemDic { get; set; } = new();
 
         [Header("Grid Unit Size")]
-        public const float tileSizeWidth = 20;
-        public const float tileSizeHeight = 20;
+        [SerializeField] public float tileSizeWidth = 20f;
+        [SerializeField] public float tileSizeHeight = 20f;
         [Header("Grid Size")]
         public int gridSizeWidth = 1;
         public int gridSizeHeight = 1;
@@ -54,6 +54,18 @@ namespace ChosTIS
         public void OnPointerExit(PointerEventData eventData)
         {
             inventoryManager.selectedTetrisItemGrid = null;
+        }
+
+        /// <summary>
+        /// 批量更新所有网格容器的格子大小
+        /// </summary>
+        public static void UpdateTileSize(float newWidth, float newHeight)
+        {
+            foreach (var grid in GameObject.FindObjectsOfType<TetrisItemGrid>())
+            {
+                grid.tileSizeWidth = newWidth;
+                grid.tileSizeHeight = newHeight;
+            }
         }
 
         //Resize Rect

@@ -5925,7 +5925,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 60, y: -5}
-  m_SizeDelta: {x: 120, y: 20}
+  m_SizeDelta: {x: 60, y: 10}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &525321955
 MonoBehaviour:
@@ -5953,6 +5953,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88929121f851dfc42b85f83d4919e291, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tileSizeWidth: 10
+  tileSizeHeight: 10
   gridSizeWidth: 6
   gridSizeHeight: 1
   rectTransform: {fileID: 525321954}
@@ -6352,7 +6354,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 60, y: -5}
-  m_SizeDelta: {x: 120, y: 20}
+  m_SizeDelta: {x: 60, y: 10}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &582289084
 MonoBehaviour:
@@ -6380,6 +6382,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88929121f851dfc42b85f83d4919e291, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tileSizeWidth: 10
+  tileSizeHeight: 10
   gridSizeWidth: 6
   gridSizeHeight: 1
   rectTransform: {fileID: 582289083}
@@ -11557,6 +11561,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88929121f851dfc42b85f83d4919e291, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tileSizeWidth: 20
+  tileSizeHeight: 20
   gridSizeWidth: 2
   gridSizeHeight: 2
   rectTransform: {fileID: 0}
@@ -12086,6 +12092,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88929121f851dfc42b85f83d4919e291, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tileSizeWidth: 20
+  tileSizeHeight: 20
   gridSizeWidth: 1
   gridSizeHeight: 1
   rectTransform: {fileID: 0}
@@ -13389,7 +13397,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 60, y: -5}
-  m_SizeDelta: {x: 120, y: 20}
+  m_SizeDelta: {x: 60, y: 10}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1367688093
 MonoBehaviour:
@@ -13417,6 +13425,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88929121f851dfc42b85f83d4919e291, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tileSizeWidth: 10
+  tileSizeHeight: 10
   gridSizeWidth: 6
   gridSizeHeight: 1
   rectTransform: {fileID: 1367688092}
@@ -13765,7 +13775,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 60, y: -5}
-  m_SizeDelta: {x: 20, y: 20}
+  m_SizeDelta: {x: 60, y: 10}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1461406287
 MonoBehaviour:
@@ -13779,6 +13789,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88929121f851dfc42b85f83d4919e291, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tileSizeWidth: 10
+  tileSizeHeight: 10
   gridSizeWidth: 6
   gridSizeHeight: 1
   rectTransform: {fileID: 0}
@@ -15399,7 +15411,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 60, y: -5}
-  m_SizeDelta: {x: 120, y: 20}
+  m_SizeDelta: {x: 60, y: 10}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1676637950
 MonoBehaviour:
@@ -15427,6 +15439,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88929121f851dfc42b85f83d4919e291, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tileSizeWidth: 10
+  tileSizeHeight: 10
   gridSizeWidth: 6
   gridSizeHeight: 1
   rectTransform: {fileID: 1676637949}
@@ -15762,6 +15776,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88929121f851dfc42b85f83d4919e291, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tileSizeWidth: 20
+  tileSizeHeight: 20
   gridSizeWidth: 2
   gridSizeHeight: 2
   rectTransform: {fileID: 0}
@@ -17389,6 +17405,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88929121f851dfc42b85f83d4919e291, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tileSizeWidth: 20
+  tileSizeHeight: 20
   gridSizeWidth: 1
   gridSizeHeight: 1
   rectTransform: {fileID: 0}
@@ -18421,7 +18439,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 60, y: -5}
-  m_SizeDelta: {x: 40, y: 20}
+  m_SizeDelta: {x: 20, y: 10}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &2027929256
 MonoBehaviour:
@@ -18435,6 +18453,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88929121f851dfc42b85f83d4919e291, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tileSizeWidth: 10
+  tileSizeHeight: 10
   gridSizeWidth: 2
   gridSizeHeight: 1
   rectTransform: {fileID: 0}
@@ -18872,7 +18892,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 60, y: -5}
-  m_SizeDelta: {x: 20, y: 20}
+  m_SizeDelta: {x: 60, y: 120}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &2068183627
 MonoBehaviour:
@@ -18886,6 +18906,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88929121f851dfc42b85f83d4919e291, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tileSizeWidth: 10
+  tileSizeHeight: 10
   gridSizeWidth: 6
   gridSizeHeight: 12
   rectTransform: {fileID: 0}
