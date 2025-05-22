@@ -30,7 +30,7 @@ MonoBehaviour:
     xWidth: 3
     weight: 0
     dir: 0
-    itemPrice: 0
+    itemPrice: 100
     sellPercentage: 0
   - itemID: 1002
     itemName: Domino
@@ -51,25 +51,6 @@ MonoBehaviour:
     dir: 0
     itemPrice: 10
     sellPercentage: 0
-  - itemID: 1003
-    itemName: Jacket
-    itemDescription: A forest camouflage jacket.
-    itemEntity: {fileID: 0}
-    tetrisPieceShape: 6
-    itemIcon: {fileID: 21300000, guid: 238ca091985cb3f4799a6445519f3168, type: 3}
-    itemUI: {fileID: 21300000, guid: 238ca091985cb3f4799a6445519f3168, type: 3}
-    uiPrefab: {fileID: 3715836269625240257, guid: 75c6c818dfcae3f4283fc55ccd26a7c3, type: 3}
-    gridUIPrefab: {fileID: 5878296250847125403, guid: db4cd6df4abdd134aab2fbb6cfa69b88, type: 3}
-    inventorySlotType: 1
-    itemDamage: 0
-    maxStack: 0
-    reloadTime: 0
-    yHeight: 2
-    xWidth: 2
-    weight: 0
-    dir: 0
-    itemPrice: 1
-    sellPercentage: 0
   - itemID: 1004
     itemName: Armor
     itemDescription: A basic bulletproof vest.
@@ -87,26 +68,7 @@ MonoBehaviour:
     xWidth: 2
     weight: 0
     dir: 0
-    itemPrice: 0
-    sellPercentage: 0
-  - itemID: 1005
-    itemName: IPB_Ac
-    itemDescription: A small waist bag, but it can hold a lot.
-    itemEntity: {fileID: 0}
-    tetrisPieceShape: 0
-    itemIcon: {fileID: 21300000, guid: 3499bcb5c5bbb55479879b995335b56e, type: 3}
-    itemUI: {fileID: 21300000, guid: 3499bcb5c5bbb55479879b995335b56e, type: 3}
-    uiPrefab: {fileID: 3715836269625240257, guid: b1d6aa1132e22334fb89f01362443c38, type: 3}
-    gridUIPrefab: {fileID: 6412536237889142456, guid: dff402478424ba04d85524e463802ea1, type: 3}
-    inventorySlotType: 4
-    itemDamage: 0
-    maxStack: 0
-    reloadTime: 0
-    yHeight: 1
-    xWidth: 1
-    weight: 0
-    dir: 0
-    itemPrice: 0
+    itemPrice: 20
     sellPercentage: 0
   - itemID: 1006
     itemName: IPB_Brich
@@ -125,7 +87,7 @@ MonoBehaviour:
     xWidth: 2
     weight: 0
     dir: 0
-    itemPrice: 0
+    itemPrice: 20
     sellPercentage: 0
   - itemID: 1007
     itemName: Tetromino_T
@@ -144,15 +106,15 @@ MonoBehaviour:
     xWidth: 3
     weight: 0
     dir: 0
-    itemPrice: 0
+    itemPrice: 55
     sellPercentage: 0
   - itemID: 1008
     itemName: EB1
     itemDescription: A box of 5.56x45mm bullets with a maximum capacity of 60 rounds.
     itemEntity: {fileID: 0}
     tetrisPieceShape: 0
-    itemIcon: {fileID: 21300000, guid: c078b08df4998414b8c001632d57e6ec, type: 3}
-    itemUI: {fileID: 21300000, guid: c078b08df4998414b8c001632d57e6ec, type: 3}
+    itemIcon: {fileID: 21300000, guid: 126b97c507eba614ca274a58eeaf52c8, type: 3}
+    itemUI: {fileID: 21300000, guid: 126b97c507eba614ca274a58eeaf52c8, type: 3}
     uiPrefab: {fileID: 3715836269625240257, guid: f2c5b58d5008f2a459fc478e374e2f89, type: 3}
     gridUIPrefab: {fileID: 0}
     inventorySlotType: 11
@@ -163,7 +125,7 @@ MonoBehaviour:
     xWidth: 1
     weight: 0
     dir: 0
-    itemPrice: 0
+    itemPrice: 10
     sellPercentage: 0
   - itemID: 1009
     itemName: Bandage
@@ -182,5 +144,5 @@ MonoBehaviour:
     xWidth: 2
     weight: 0
     dir: 0
-    itemPrice: 0
+    itemPrice: 8
     sellPercentage: 0

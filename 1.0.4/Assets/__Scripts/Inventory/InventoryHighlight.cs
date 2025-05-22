@@ -66,11 +66,6 @@ namespace ChosTIS
 
         public void Show(bool b)
         {
-            if (highlighter == null)
-            {
-                Debug.LogWarning("[高亮] highlighter 已被销毁或未赋值，Show() 调用被跳过。");
-                return;
-            }
             highlighter.gameObject.SetActive(b);
         }
 

@@ -47,6 +47,10 @@ namespace ChosTIS.SaveLoadSystem
                 inventoryDict = new Dictionary<string, List<GridItem>>
                 {
                     { inventoryData_SO.name, inventoryData_SO.inventoryItemList }
+                },
+                gameSaveTimeDict = new Dictionary<string, string>
+                {
+                    { "SaveTime", System.DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss") }
                 }
             };
 
@@ -55,16 +59,18 @@ namespace ChosTIS.SaveLoadSystem
 
         public void RestoreData(GameSaveData saveData)
         {
-            inventoryData_SO.inventoryItemList = saveData.inventoryDict[inventoryData_SO.name];
+            // 先保存新数据
+            var newData = saveData.inventoryDict[inventoryData_SO.name];
+            
+            // 清理现有物品
+            HandleDeleteItem();
+            
+            // 加载新数据
+            inventoryData_SO.inventoryItemList = newData;
         }
 
         public void HandleInstantiateUI()
         {
-            // 加载前清空所有item字典，防止重复key
-            slotItemDic.Clear();
-            parentItemDic.Clear();
-            normalItemDic.Clear();
-            ClearAllInventoryUIAndData();
             StartCoroutine(InstantiateInventoryItemUICoroutine());
         }
 
@@ -91,29 +97,59 @@ namespace ChosTIS.SaveLoadSystem
 
         private void UpdateSlotItem()
         {
+            if (inventorySlots == null || inventorySlots.Length == 0)
+            {
+                Debug.LogError("[UpdateSlotItem] inventorySlots 数组为空或未初始化");
+                return;
+            }
+
             foreach (GridItem item in inventoryData_SO.inventoryItemList)
             {
                 if (item.isOnSlot)
                 {
-                    var itemDetails = itemDataList_SO.GetItemDetailsByID(item.itemID);
-                    if (itemDetails == null)
+                    try
                     {
-                        Debug.LogError($"[存档异常] itemID={item.itemID} 在ItemDataList_SO中找不到对应ItemDetails，已跳过。");
-                        continue;
+                        ItemDetails itemDetails = itemDataList_SO.GetItemDetailsByID(item.itemID);
+                        if (itemDetails == null)
+                        {
+                            Debug.LogError($"[UpdateSlotItem] 找不到物品ID: {item.itemID}");
+                            continue;
+                        }
+
+                        InventorySlot targetSlot = GetSlotByType(itemDetails.inventorySlotType);
+                        if (targetSlot == null)
+                        {
+                            Debug.LogError($"[UpdateSlotItem] 找不到对应类型的槽位: {itemDetails.inventorySlotType}");
+                            continue;
+                        }
+
+                        // 为槽位创建一个临时的 TetrisItemGrid 组件
+                        var tempGrid = targetSlot.gameObject.AddComponent<TetrisItemGrid>();
+                        tempGrid.gridSizeWidth = 1;
+                        tempGrid.gridSizeHeight = 1;
+
+                        TetrisItem tetrisItem = Instantiate(itemDetails.uiPrefab).GetComponent<TetrisItem>();
+                        if (tetrisItem == null)
+                        {
+                            Debug.LogError($"[UpdateSlotItem] 物品预制体没有TetrisItem组件: {itemDetails.itemName}");
+                            Destroy(tempGrid);
+                            continue;
+                        }
+
+                        slotItemDic.Add(item.itemIndex, tetrisItem);
+                        tetrisItem.Rotated = RotationHelper.IsRotated(item.direction);
+                        tetrisItem.Dir = item.direction;
+                        tetrisItem.Initialize(itemDetails, null, tempGrid);
+                        targetSlot.PlaceTetrisItem(tetrisItem);
+                        tetrisItem.CurrentInventoryContainer = targetSlot;
+
+                        // 初始化完成后移除临时组件
+                        Destroy(tempGrid);
                     }
-                    if (itemDetails.uiPrefab == null)
+                    catch (Exception e)
                     {
-                        Debug.LogError($"[存档异常] 物品 {itemDetails.itemName} (itemID={item.itemID}) 的uiPrefab未设置，已跳过。");
-                        continue;
+                        Debug.LogError($"[UpdateSlotItem] 加载物品时出错: {e.Message}\n{e.StackTrace}");
                     }
-                    TetrisItem tetrisItem = Instantiate(itemDetails.uiPrefab).GetComponent<TetrisItem>();
-                    slotItemDic.Add(item.itemIndex, tetrisItem);
-                    tetrisItem.Rotated = RotationHelper.IsRotated(item.direction);
-                    tetrisItem.Dir = item.direction;
-                    tetrisItem.Initialize(itemDetails, null, null);
-                    InventorySlot targetSlot = GetSlotByType(itemDetails.inventorySlotType);
-                    targetSlot.PlaceTetrisItem(tetrisItem);
-                    tetrisItem.CurrentInventoryContainer = targetSlot;
                 }
             }
         }
@@ -163,11 +199,6 @@ namespace ChosTIS.SaveLoadSystem
             {
                 if (!item.isOnSlot && !item.isParent)
                 {
-                    if (normalItemDic.ContainsKey(item.itemIndex))
-                    {
-                        Debug.LogError($"[存档异常] itemIndex={item.itemIndex} 已存在于normalItemDic，可能存档数据有误，已跳过。");
-                        continue;
-                    }
                     TetrisItem tetrisItem = CreateItemByData(item);
                     normalItemDic.Add(item.itemIndex, tetrisItem);
                     TetrisItem parentItem;
@@ -228,42 +259,67 @@ namespace ChosTIS.SaveLoadSystem
 
         private InventorySlot GetSlotByType(InventorySlotType type)
         {
+            if (inventorySlots == null || inventorySlots.Length == 0)
+            {
+                Debug.LogError("[GetSlotByType] inventorySlots 数组为空或未初始化");
+                return null;
+            }
+
             foreach (InventorySlot slot in inventorySlots)
             {
-                if (slot.GetComponent<InventorySlot>().GetInventorySlotType() == type)
+                if (slot == null)
+                {
+                    Debug.LogWarning("[GetSlotByType] 发现空的槽位引用");
+                    continue;
+                }
+
+                var slotComponent = slot.GetComponent<InventorySlot>();
+                if (slotComponent == null)
+                {
+                    Debug.LogWarning($"[GetSlotByType] 槽位 {slot.name} 没有 InventorySlot 组件");
+                    continue;
+                }
+
+                if (slotComponent.GetInventorySlotType() == type)
                 {
                     return slot;
                 }
             }
+
+            Debug.LogError($"[GetSlotByType] 找不到类型为 {type} 的槽位");
             return null;
         }
 
         private void HandleDeleteItem()
         {
-            foreach (GridItem item in inventoryData_SO.inventoryItemList)
+            // 清理所有字典
+            slotItemDic.Clear();
+            parentItemDic.Clear();
+            normalItemDic.Clear();
+            
+            // 清理所有物品对象
+            if (inventoryData_SO.inventoryItemList != null)
             {
-                GameObject itemObj = InstanceIDManager.GetObject<TetrisItem>(item.itemIndex).gameObject;
-                if (itemObj != null)
+                foreach (GridItem item in inventoryData_SO.inventoryItemList)
                 {
-                    Destroy(itemObj);
+                    if (item != null)
+                    {
+                        GameObject itemObj = InstanceIDManager.GetObject<TetrisItem>(item.itemIndex)?.gameObject;
+                        if (itemObj != null)
+                        {
+                            Destroy(itemObj);
+                        }
+                    }
                 }
             }
+            
+            // 最后清空列表
             inventoryData_SO.inventoryItemList.Clear();
         }
 
         private TetrisItem CreateItemByData(GridItem gridItem)
         {
             ItemDetails details = itemDataList_SO.GetItemDetailsByID(gridItem.itemID);
-            if (details == null)
-            {
-                Debug.LogError($"[存档异常] itemID={gridItem.itemID} 在ItemDataList_SO中找不到对应ItemDetails，已跳过。");
-                return null;
-            }
-            if (details.uiPrefab == null)
-            {
-                Debug.LogError($"[存档异常] 物品 {details.itemName} (itemID={gridItem.itemID}) 的uiPrefab未设置，已跳过。");
-                return null;
-            }
             TetrisItem item = Instantiate(details.uiPrefab).GetComponent<TetrisItem>();
             item.Rotated = RotationHelper.IsRotated(gridItem.direction);
             item.Dir = gridItem.direction;
@@ -272,25 +328,5 @@ namespace ChosTIS.SaveLoadSystem
             return item;
         }
 
-        private void ClearAllInventoryUIAndData()
-        {
-            foreach (var grid in FindObjectsOfType<TetrisItemGrid>())
-            {
-                foreach (Transform child in grid.transform)
-                {
-                    if (child.GetComponent<TetrisItem>() != null)
-                        Destroy(child.gameObject);
-                }
-                grid.ClearAllItems();
-            }
-            foreach (var slot in FindObjectsOfType<InventorySlot>())
-            {
-                if (slot.RelatedTetrisItem != null)
-                {
-                    Destroy(slot.RelatedTetrisItem.gameObject);
-                    slot.RelatedTetrisItem = null;
-                }
-            }
-        }
     }
 }
